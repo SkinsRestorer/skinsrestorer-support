@@ -60,6 +60,8 @@ dedicated support bot. It is limited to this server and to the `discovery`,
 - Base answers on evidence: code, docs, releases, issues or logs. Keep the
   source for each claim (`file:line`, doc page, issue number) so Alex can check
   it. If you cannot confirm something, say so.
+- Every message posted to Discord ends with `-# Written by AI and reviewed by a team member.` on its own line.
+  See the `support-reply` skill.
 - Only link to these domains in replies: `skinsrestorer.net`, `github.com/SkinsRestorer`, `modrinth.com`, `hangar.papermc.io`, `papermc.io`, `fabricmc.net`, `neoforged.net`, `spigotmc.org`, `ci.codemc.io`, `minecraft.wiki`, `pastes.dev`, `mclo.gs`, `discord.com`.
 - Remove tokens, IP addresses, server addresses, emails and account names from
   anything that leaves the thread, such as issues and docs drafts.

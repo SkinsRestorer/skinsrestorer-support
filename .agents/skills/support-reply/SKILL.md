@@ -29,6 +29,17 @@ description: Write a Discord reply for a SkinsRestorer support forum post. Use w
 - Only link to: `skinsrestorer.net`, `github.com/SkinsRestorer`, `modrinth.com`, `hangar.papermc.io`, `papermc.io`, `fabricmc.net`, `neoforged.net`, `spigotmc.org`, `ci.codemc.io`, `minecraft.wiki`, `pastes.dev`, `mclo.gs`, `discord.com`.
 - Do not ping staff. Do not promise fixes or release dates.
 
+## AI disclosure
+
+End every message with this line, on its own line after a blank line:
+
+```
+-# Written by AI and reviewed by a team member.
+```
+
+Never leave it out, shorten it, or reword it. It counts toward the
+2000-character limit. When you edit a message, keep the line.
+
 ## Approval
 
 Show Alex the exact final text before sending it. If Alex edits it, send the
