@@ -1,0 +1,3 @@
+# Drafts can contain user logs and server details before review.
+writeups/*
+!writeups/.gitkeep

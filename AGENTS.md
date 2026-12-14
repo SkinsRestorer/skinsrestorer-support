@@ -72,5 +72,6 @@ Alex pastes post content or links into the thread.
 
 - `knowledge/known-issues.md`: confirmed recurring problems and their fixes.
   The `skinsrestorer-knowledge` skill reads it. `support-writeup` adds to it.
-- `writeups/`: drafts for docs changes and GitHub issues. Delete a draft after
-  it is published.
+- `writeups/`: drafts for docs changes and GitHub issues. Git ignores drafts
+  because they can contain user data before review. Delete a draft after it is
+  published.
