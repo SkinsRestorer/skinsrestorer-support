@@ -8,8 +8,47 @@
       "/home/alex/Projects/steward"
     ],
     "ask": [
-      "mcp__support-discord__reply",
-      "mcp__support-discord__set_tags"
+      "mcp__discord__discord_reply_to_forum",
+      "mcp__discord__discord_reply_message",
+      "mcp__discord__discord_edit_message",
+      "mcp__discord__discord_update_forum_post",
+      "mcp__discord__discord_add_reaction"
+    ],
+    "allow": [
+      "mcp__discord__discord_list_guilds",
+      "mcp__discord__discord_get_guild_info",
+      "mcp__discord__discord_list_channels",
+      "mcp__discord__discord_find_channel_by_name",
+      "mcp__discord__discord_get_forum_channels",
+      "mcp__discord__discord_list_forum_threads",
+      "mcp__discord__discord_get_forum_post",
+      "mcp__discord__discord_get_forum_tags",
+      "mcp__discord__discord_read_messages",
+      "mcp__discord__discord_list_channel_threads",
+      "mcp__discord__discord_search_messages",
+      "mcp__discord__discord_search_guild_messages",
+      "mcp__discord__discord_get_reactions",
+      "mcp__discord__discord_get_message_attachments",
+      "mcp__discord__discord_fetch_pinned_messages"
+    ],
+    "deny": [
+      "mcp__discord__discord_create_forum_channel",
+      "mcp__discord__discord_create_forum_post",
+      "mcp__discord__discord_delete_forum_post",
+      "mcp__discord__discord_set_forum_tags",
+      "mcp__discord__discord_send_message",
+      "mcp__discord__discord_delete_message",
+      "mcp__discord__discord_bulk_delete_messages",
+      "mcp__discord__discord_send_embed",
+      "mcp__discord__discord_edit_embed",
+      "mcp__discord__discord_send_multiple_embeds",
+      "mcp__discord__discord_pin_message",
+      "mcp__discord__discord_crosspost_message",
+      "mcp__discord__discord_forward_message",
+      "mcp__discord__discord_create_thread",
+      "mcp__discord__discord_add_thread_member",
+      "mcp__discord__discord_remove_thread_member",
+      "mcp__discord__discord_remove_reactions"
     ]
   }
 }

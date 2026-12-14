@@ -37,12 +37,21 @@ Steward posted in a thread before you reply, and do not repeat it.
 
 ### Access
 
-Discord access goes through the `support-discord` MCP server. Until it exists,
-Alex pastes post content or links into the thread.
+Discord access goes through the `discord` MCP server
+([PaSympa/discord-mcp](https://github.com/PaSympa/discord-mcp)), running as a
+dedicated support bot. It is limited to this server and to the `discovery`,
+`forums` and `messages` toolsets.
 
-- Read tools can run freely.
-- Write tools (`reply`, `set_tags`) always need Alex's approval. Never send
+- Read tools run without approval. Start with `discord_list_forum_threads`
+  and `discord_get_forum_post`. Fetch log files from the links that
+  `discord_get_message_attachments` returns.
+- Reply with `discord_reply_to_forum`. Change tags, archive or lock a post with
+  `discord_update_forum_post`. These always need Alex's approval. Never send
   anything that Alex has not seen in its final form.
+- `.claude/settings.json` blocks tools that create, delete or post outside
+  support threads. Do not try to work around a blocked tool.
+- If the server runs in read-only mode, the write tools are missing. Give Alex
+  the final text to post instead.
 
 ## Rules
 
