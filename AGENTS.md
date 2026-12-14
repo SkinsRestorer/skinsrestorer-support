@@ -48,6 +48,9 @@ dedicated support bot. It is limited to this server and to the `discovery`,
 - Reply with `discord_reply_to_forum`. Change tags, archive or lock a post with
   `discord_update_forum_post`. These always need Alex's approval. Never send
   anything that Alex has not seen in its final form.
+- `discord_delete_message` needs Alex's approval. Use it only to remove a
+  single message that leaks credentials or personal data, and tell Alex what
+  it contained first.
 - `.claude/settings.json` blocks tools that create, delete or post outside
   support threads. Do not try to work around a blocked tool.
 - If the server runs in read-only mode, the write tools are missing. Give Alex

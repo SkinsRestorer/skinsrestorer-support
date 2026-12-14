@@ -12,7 +12,8 @@
       "mcp__discord__discord_reply_message",
       "mcp__discord__discord_edit_message",
       "mcp__discord__discord_update_forum_post",
-      "mcp__discord__discord_add_reaction"
+      "mcp__discord__discord_add_reaction",
+      "mcp__discord__discord_delete_message"
     ],
     "allow": [
       "mcp__discord__discord_list_guilds",
@@ -37,7 +38,6 @@
       "mcp__discord__discord_delete_forum_post",
       "mcp__discord__discord_set_forum_tags",
       "mcp__discord__discord_send_message",
-      "mcp__discord__discord_delete_message",
       "mcp__discord__discord_bulk_delete_messages",
       "mcp__discord__discord_send_embed",
       "mcp__discord__discord_edit_embed",
