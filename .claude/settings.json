@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "/home/alex/Projects/SkinsRestorer",
+      "/home/alex/Projects/skinsrestorer.net",
+      "/home/alex/Projects/mojang-api",
+      "/home/alex/Projects/axolotl",
+      "/home/alex/Projects/steward"
+    ],
+    "ask": [
+      "mcp__support-discord__reply",
+      "mcp__support-discord__set_tags"
+    ]
+  }
+}
