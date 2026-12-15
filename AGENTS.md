@@ -46,8 +46,10 @@ dedicated support bot. It is limited to this server and to the `discovery`,
   and `discord_get_forum_post`. Fetch log files from the links that
   `discord_get_message_attachments` returns.
 - Reply with `discord_reply_to_forum`. Change tags, archive or lock a post with
-  `discord_update_forum_post`. These always need Alex's approval. Never send
-  anything that Alex has not seen in its final form.
+  `discord_update_forum_post`. These run without a permission prompt, so the
+  approval happens in chat: show Alex the final text or change, and act only
+  after Alex says yes. Never send anything that Alex has not seen in its final
+  form. One approval can cover a batch that Alex has reviewed.
 - `discord_delete_message` needs Alex's approval. Use it only to remove a
   single message that leaks credentials or personal data, and tell Alex what
   it contained first.

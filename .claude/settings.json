@@ -8,14 +8,14 @@
       "/home/alex/Projects/steward"
     ],
     "ask": [
+      "mcp__discord__discord_delete_message"
+    ],
+    "allow": [
       "mcp__discord__discord_reply_to_forum",
       "mcp__discord__discord_reply_message",
       "mcp__discord__discord_edit_message",
       "mcp__discord__discord_update_forum_post",
       "mcp__discord__discord_add_reaction",
-      "mcp__discord__discord_delete_message"
-    ],
-    "allow": [
       "mcp__discord__discord_list_guilds",
       "mcp__discord__discord_get_guild_info",
       "mcp__discord__discord_list_channels",
