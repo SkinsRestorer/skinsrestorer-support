@@ -32,8 +32,8 @@ description: Write a Discord reply for a SkinsRestorer support forum post. Use w
 ## Sending
 
 - When you answer a specific message from a user, send it with
-  `discord_reply_message` as a reply to that message, with the reply ping on,
-  so the user gets a notification and sees what you answer. Usually this is
+  `discord_reply_message` as a reply to that message. The reply pings the
+  author by default, so do not add an @mention to the text. Usually this is
   the user's latest message in the post.
 - Use `discord_reply_to_forum` only when there is no single message to answer,
   for example a general follow-up on a quiet post.
