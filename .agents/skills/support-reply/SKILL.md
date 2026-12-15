@@ -29,6 +29,15 @@ description: Write a Discord reply for a SkinsRestorer support forum post. Use w
 - Only link to: `skinsrestorer.net`, `github.com/SkinsRestorer`, `modrinth.com`, `hangar.papermc.io`, `papermc.io`, `fabricmc.net`, `neoforged.net`, `spigotmc.org`, `ci.codemc.io`, `minecraft.wiki`, `pastes.dev`, `mclo.gs`, `discord.com`.
 - Do not ping staff. Do not promise fixes or release dates.
 
+## Sending
+
+- When you answer a specific message from a user, send it with
+  `discord_reply_message` as a reply to that message, with the reply ping on,
+  so the user gets a notification and sees what you answer. Usually this is
+  the user's latest message in the post.
+- Use `discord_reply_to_forum` only when there is no single message to answer,
+  for example a general follow-up on a quiet post.
+
 ## AI disclosure
 
 End every message with this line, on its own line after a blank line:
