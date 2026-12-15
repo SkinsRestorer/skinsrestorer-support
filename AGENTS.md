@@ -35,6 +35,28 @@ Steward already runs in the forum. It joins new posts, uploads attachments
 to pastes.dev, runs automatic log checks, and posts the docs link. Read what
 Steward posted in a thread before you reply, and do not repeat it.
 
+### Channels
+
+Besides the forum, these channels are in scope.
+
+Triage them in each support session:
+
+| Channel | ID | Why |
+| --- | --- | --- |
+| #support-bot | `1483399592358842492` | Users ask Steward's AI directly. Check for wrong or outdated AI answers and questions nobody answered. |
+| #testers | `219400558740635648` | Dev-build feedback and bug reports with stack traces. |
+
+Read-only references. Read them for context, but do not triage or reply there:
+
+| Channel | ID | Use |
+| --- | --- | --- |
+| #website | `1250878974171676744` | Website and upload page errors. |
+| #eclipse-api | `1246740889762664531` | Mojang API proxy outages and rate limits. |
+| #announcements | `303695167880429569` | Releases and outage notices. |
+| #support-updates | `1223226761828110427` | Staff availability and service incidents. |
+
+All other channels are out of scope. Never post in #interesting-chat (`1557703870799679549`): it is a spam-bot trap that bans anyone who writes there. The bot cannot see the priority support ticket channels.
+
 ### Access
 
 Discord access goes through the `discord` MCP server
