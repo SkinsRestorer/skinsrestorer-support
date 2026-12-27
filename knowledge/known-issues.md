@@ -96,6 +96,28 @@ such as `/tlauncher`, do not count.
 - **Steward check**: partly. The dump analyzer flags an outdated version, but
   nothing matches the error text.
 
+### A cleared skin returns after reconnecting
+
+- **Log text**: The player can see a successful clear while the server log
+  records a write error. The exact error depends on the storage backend.
+- **Affected**: Confirmed in code for 15.12.7. The first release with the
+  storage fix is unknown.
+- **Cause**: The command could report success after a failed write. The
+  previous selection stayed in storage and could apply again on join.
+- **Use when**: The saved selection survives a clear and the log shows a write failure. See [check persistence first](https://skinsrestorer.net/docs/troubleshooting/skin-resets#check-persistence-first).
+- **Fix**: Check `/sr info player <uuid>` on the proxy or standalone server
+  using the UUID from the server log. Keep the existing record. Resolve the
+  storage error, then ask the player to retry the intended change. Compare
+  the same record immediately and after reconnecting. If the record stays
+  empty, check default skins and launcher overrides. If it returns, compare
+  the UUIDs, storage settings and other plugins across servers.
+- **Source**: In 15.12.7 see `SkinCommand.java:171-187` and
+  `PlayerStorageImpl.java:201-205`. The [storage fix on `dev`](https://github.com/SkinsRestorer/SkinsRestorer/commit/ee293ef2a34cf163b016b48a428c9362b7019b51)
+  tests a failed clear followed by a successful retry. A report of a reset
+  alone does not establish a write failure.
+- **Steward check**: Ask for the first redacted storage error. A version
+  warning alone cannot identify the cause.
+
 ### Skins are wrong, invisible or reset for players on TLauncher or a similar launcher
 
 - **Log text**: none.
@@ -105,9 +127,9 @@ such as `/tlauncher`, do not count.
 - **Cause**: The launcher's skin system replaces the skin that the server
   sends. SkinsRestorer cannot detect or change this.
 - **Use when**: Only a client with a custom renderer shows the wrong skin. See [launcher checks](https://skinsrestorer.net/docs/troubleshooting/launcher-issues).
-- **Fix**: Turn off the launcher's skin system, or use an unmodified client,
-  then set the skin with SkinsRestorer. Test with `/skin set xknat` and compare
-  with another client.
+- **Fix**: Compare the same player from an unmodified client before
+  changing any saved skin. If only the custom launcher shows the problem,
+  turn off its skin system and compare again.
 - **Source** (seen in 4 threads, and 3 more without user confirmation):
   https://discord.com/channels/186794372468178944/1479524777977843998,
   https://discord.com/channels/186794372468178944/1473672535852843009,
