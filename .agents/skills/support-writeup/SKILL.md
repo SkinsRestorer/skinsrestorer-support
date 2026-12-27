@@ -12,6 +12,13 @@ Decide what the case needs. One case can need more than one.
 Add an entry to `knowledge/known-issues.md` when the problem can come up again.
 Use the format in that file. Include the symptom as users describe it, the exact
 log text if any, the cause, the fix, and the source (thread, issue, release).
+Check for an existing entry with the same cause first. Link one current guide
+or the first release with the fix. Record the affected platforms and versions.
+If the fix is still on `dev`, say that its first release is unknown.
+
+Retire a workaround for versions that contain the fix. If a later report has
+the same symptom, keep it open and ask for the failing version and a minimal
+reproduction. Keep private details out of shared material.
 
 ## Docs change
 

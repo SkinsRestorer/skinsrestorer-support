@@ -9,8 +9,9 @@ SkinsRestorer is a Minecraft server plugin and mod that restores and changes pla
 
 ## Known issues
 
-Read `knowledge/known-issues.md` first. It has confirmed recurring problems and
-their fixes.
+Read `knowledge/known-issues.md` first. Check the "Use when" condition before
+reusing a fix. Compare the user's release tag with the source. The `dev`
+branch can contain changes that users cannot download yet.
 
 ## Code map (`/home/alex/Projects/SkinsRestorer`)
 
@@ -27,8 +28,12 @@ Verify this map against the code before you rely on it. Update it when it is wro
 
 - `content/docs/installation/`: per-platform installation.
 - `content/docs/configuration/`: config, database, default skins, restrictions.
+- `content/docs/reference/`: exact command syntax, permissions and defaults.
+- `content/docs/development/`: Java API and backend integrations.
 - `content/docs/troubleshooting/`: common issues, proxy mode, no skin, skin resets, uploads, firewall, incompatibility list, launcher issues, permissions, debugging.
-- Ignore translated files (`*.es.mdx`, `*.pt-BR.mdx`, `*.ru.mdx`). The English file is the source.
+- Start with the English file. When editing a guide, check its existing
+  Spanish, Brazilian Portuguese and Russian translations. Use the public
+  page URL in replies. Source paths and release hashes belong in the notes.
 
 ## Automatic checks
 

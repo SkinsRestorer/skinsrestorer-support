@@ -1,6 +1,12 @@
 # Known issues
 
-Confirmed recurring problems. Add entries with the `support-writeup` skill.
+Check the reported version, platform and setup before using a fix. Each entry
+points to one guide or release for the next step. The reports below describe
+past cases. A matching message alone does not confirm a cause.
+
+Reviewed against SkinsRestorer 15.12.7 on 2026-12-27. If a problem recurs on a
+version that includes its fix, record a fresh reproduction and the first error
+with private details removed. Keep it open until someone confirms the cause.
 
 ## Format
 
@@ -9,7 +15,8 @@ Confirmed recurring problems. Add entries with the `support-writeup` skill.
 - **Log text**: `<exact line, if any>`
 - **Affected**: <versions, platforms, setups>
 - **Cause**: <one or two sentences>
-- **Fix**: <steps or a docs link>
+- **Use when**: <scope or last affected release, first fixed version if known, link>
+- **Fix**: <action, how to check it, and any remaining gap>
 - **Source**: <thread link, issue, release, or `file:line`>
 
 ## Entries
@@ -24,7 +31,7 @@ are relative to the repository root.
 (`steward/src/bots/steward/dump.rs`). Slash commands that staff must trigger,
 such as `/tlauncher`, do not count.
 
-### `/skin` does nothing or is an unknown command on a hosted server without an own proxy (Minefort, Minehut)
+### A hosted server has no `/skin` command even though its owner runs no proxy
 
 - **Log text**: `This plugin is running in PROXY mode!`
 - **Affected**: Paper servers on hosts that run their own proxy in front of
@@ -35,20 +42,19 @@ such as `/tlauncher`, do not count.
   enables Velocity support. The host sets these. In proxy mode the backend only
   registers `/sr status` and `/sr dump`, so `/skin` is missing and nothing is
   stored.
-- **Fix**: In `plugins/SkinsRestorer/config.yml` set
-  `server.proxyMode.detection: DISABLED` (the value `DISABLED`, not `false`)
-  and restart. Older threads used an empty `disableProxyMode.txt` file. That
-  still works with `AUTO` but logs a deprecation warning. `/sr dump` shows
-  "Proxy mode: Yes" for this case.
+- **Use when**: Host-managed forwarding reports proxy mode on a single server. See [hosted servers](https://skinsrestorer.net/docs/troubleshooting/proxy-mode#hosted-server).
+- **Fix**: Check the proxy mode in `/sr dump`. Ask the host whether a proxy
+  manages skins. Keep `AUTO` if it does. If the host confirms that the
+  server handles skins itself, set `server.proxyMode.detection: DISABLED`
+  in `plugins/SkinsRestorer/config.yml`. Restart and try `/skin`. Leave the
+  host's forwarding settings alone. The older marker file is deprecated.
 - **Source** (seen in 7 threads):
   https://discord.com/channels/186794372468178944/1456748167356874924,
   https://discord.com/channels/186794372468178944/1410628700885483590,
   https://discord.com/channels/186794372468178944/1534527362190803035;
   `shared/src/main/java/net/skinsrestorer/shared/plugin/SRServerPlugin.java:63`
   (`checkProxy`), `bukkit/src/main/java/net/skinsrestorer/bukkit/SRBukkitAdapter.java:160`
-  (`determineProxy`), `content/docs/troubleshooting/proxy-mode.mdx` ("Use
-  `DISABLED` only on a standalone server"). The docs do not mention hosts with
-  a built-in proxy.
+  (`determineProxy`).
 - **Steward check**: yes, since Steward `efb3d9b`. A text check matches the
   log line and answers conditionally, and the dump analyzer adds a note when
   proxy mode is on.
@@ -56,14 +62,14 @@ such as `/tlauncher`, do not count.
 ### `/skin url` fails with a valid image link or says "Expected whitespace to end one argument"
 
 - **Log text**: `Expected whitespace to end one argument, but found trailing data`
-- **Affected**: Bukkit, BungeeCord and Velocity before 15.5.3. The Fabric and
-  NeoForge mods in every version, including `/sr createcustom`.
+- **Affected**: Bukkit, BungeeCord and Velocity before 15.5.3. Fabric and
+  NeoForge users should keep the quotes, including in `/sr createcustom`.
 - **Cause**: Since 15.5.3 (#1885), Bukkit, BungeeCord and Velocity no longer
   parse commands with Brigadier, so unquoted URLs work there. The mods still
   use Brigadier, which rejects an unquoted URL with this error.
-- **Fix**: Wrap the URL in quotation marks: `/skin url "https://..." classic`.
-  See `content/docs/reference/commands-permissions.mdx` and
-  `content/docs/features/skin-upload.mdx`.
+- **Use when**: The platform still parses URL arguments with Brigadier. See [quoted skin URLs](https://skinsrestorer.net/docs/features/skin-upload).
+- **Fix**: Use the generated command with the quotes intact, for example
+  `/skin url "https://example.com/skin.png" classic`.
 - **Source** (seen in 4 threads):
   https://discord.com/channels/186794372468178944/1280720071278198835,
   https://discord.com/channels/186794372468178944/1287874626654965873,
@@ -79,6 +85,7 @@ such as `/tlauncher`, do not count.
   SkinsRestorer than the backends.
 - **Cause**: Older versions failed to parse the MineSkin response for URL
   skins.
+- **Use when**: The proxy or a backend predates 15.5.2. See [first fixed in 15.5.2](https://github.com/SkinsRestorer/SkinsRestorer/releases/tag/15.5.2).
 - **Fix**: Update to 15.5.2 or newer, on the proxy and on every backend.
 - **Source** (seen in 4 threads):
   https://discord.com/channels/186794372468178944/1331444363355750531,
@@ -97,9 +104,10 @@ such as `/tlauncher`, do not count.
   players.
 - **Cause**: The launcher's skin system replaces the skin that the server
   sends. SkinsRestorer cannot detect or change this.
+- **Use when**: Only a client with a custom renderer shows the wrong skin. See [launcher checks](https://skinsrestorer.net/docs/troubleshooting/launcher-issues).
 - **Fix**: Turn off the launcher's skin system, or use an unmodified client,
   then set the skin with SkinsRestorer. Test with `/skin set xknat` and compare
-  with another client. See `content/docs/troubleshooting/launcher-issues.mdx`.
+  with another client.
 - **Source** (seen in 4 threads, and 3 more without user confirmation):
   https://discord.com/channels/186794372468178944/1479524777977843998,
   https://discord.com/channels/186794372468178944/1473672535852843009,
@@ -115,11 +123,10 @@ such as `/tlauncher`, do not count.
   Sunlight, whose chat advertisement filter blocked URLs in commands.
 - **Cause**: A different plugin filters the command, or registers `/skin`
   with a higher priority.
-- **Fix**: Allow SkinsRestorer's commands in the command filter, or remove the
-  conflicting command. Use the namespaced form `/skinsrestorer:skin` to check
-  whether another plugin owns `/skin`. See
-  `content/docs/troubleshooting/incompatibility-list.mdx`, which does not yet
-  list these plugins.
+- **Use when**: A command is missing, intercepted or filtered. See [command conflicts](https://skinsrestorer.net/docs/troubleshooting/incompatibility-list#skin-command).
+- **Fix**: Check the command owner and the filter logs. Compare a test server
+  with only SkinsRestorer to the same server with the suspected plugin.
+  A report about one configuration does not establish a general conflict.
 - **Source** (seen in 4 threads):
   https://discord.com/channels/186794372468178944/1405279153732714609,
   https://discord.com/channels/186794372468178944/1403025668341502122,
@@ -134,10 +141,10 @@ such as `/tlauncher`, do not count.
 - **Cause**: SkinsRestorer is installed only on the proxy or only on the
   backends (3 threads), or Velocity forwarding is off
   (`player-info-forwarding-mode = "none"`, 1 thread).
+- **Use when**: The proxy and its backends disagree about skins. See [proxy setup](https://skinsrestorer.net/docs/troubleshooting/proxy-mode).
 - **Fix**: Install SkinsRestorer on the proxy and on every backend, configure
   modern or legacy forwarding, and leave `server.proxyMode.detection: AUTO` on
-  the backends. See `content/docs/troubleshooting/proxy-mode.mdx` and
-  `content/docs/installation/velocity.mdx`.
+  the backends.
 - **Source** (seen in 4 threads):
   https://discord.com/channels/186794372468178944/1358423767902322800,
   https://discord.com/channels/186794372468178944/1287029770118500443,
@@ -161,9 +168,11 @@ such as `/tlauncher`, do not count.
 - **Cause**: Each Minecraft version needs a new mapping. Since 15.5.0 the
   plugin still loads without a valid mapping (release notes) and logs the
   line above instead of going into Error Mode.
-- **Fix**: Update to the release that supports the version, or use a dev
-  build from https://ci.codemc.io/job/SkinsRestorer/job/SkinsRestorer/ until
-  it is out.
+- **Use when**: A Minecraft update triggers a missing mapping warning. See [release history](https://github.com/SkinsRestorer/SkinsRestorer/releases).
+- **Fix**: Match the Minecraft version to a released build. The first releases
+  for 1.21.3, 1.21.6 and 1.21.8 are listed above. For 26.3 use 15.12.6 and
+  for 26.4 use 15.12.7. If support is pending, keep the last working pair
+  and collect the exact server build. A change on `dev` can still be unreleased.
 - **Source** (seen in 3 threads):
   https://discord.com/channels/186794372468178944/1300256321970634804,
   https://discord.com/channels/186794372468178944/1384947046003380286,
@@ -179,12 +188,12 @@ such as `/tlauncher`, do not count.
 - **Log text**: `DataRequestExceptionShared: Failed to get UUID for player: <name>`
 - **Affected**: All servers during an outage of the Mojang API, for example
   2025-06-11 to 2025-06-13.
-- **Cause**: The Mojang API and the backup lookups failed. This is not a
-  setup problem.
-- **Fix**: None needed on the server. Staff fixed the SkinsRestorer Mojang API
-  proxy (commits `6fc03e9` and `7001e72` in `mojang-api`, 2025-06-11 and
-  2025-06-12). If one name fails while others work, check that the account
-  exists.
+- **Cause**: In the June 2025 cases, the name lookup and its backups failed.
+  A single failed request has several possible causes.
+- **Use when**: Multiple known names fail during the same time window. See [lookup checks](https://skinsrestorer.net/docs/troubleshooting/firewall#narrow-down-the-service).
+- **Fix**: Run `/sr status` and compare two known names. If only one fails,
+  check its spelling. If many fail, record which checks fail and when.
+  The service changes on June 11 and 12 addressed that incident only.
 - **Source** (seen in 3 threads):
   https://discord.com/channels/186794372468178944/1382387564874305648,
   https://discord.com/channels/186794372468178944/1382668783025655828,
@@ -201,10 +210,10 @@ such as `/tlauncher`, do not count.
 - **Cause**: The proxy owns `/skin` and the permission checks. A permission
   set on the backend has no effect, and a backend in proxy mode has no `/skin`
   command for its console or for plugins that dispatch commands.
+- **Use when**: The proxy runs SkinsRestorer. See [where to set permissions](https://skinsrestorer.net/docs/troubleshooting/permissions).
 - **Fix**: Set SkinsRestorer permissions on the proxy (for example LuckPerms
   on Velocity or BungeeCord). Run skin commands from the proxy console, or
-  forward them to the proxy. See `content/docs/troubleshooting/permissions.mdx`
-  and `content/docs/troubleshooting/proxy-mode.mdx`.
+  forward them to the proxy.
 - **Source** (seen in 3 threads):
   https://discord.com/channels/186794372468178944/1408048924454813807,
   https://discord.com/channels/186794372468178944/1395365897186840679,
@@ -216,12 +225,13 @@ such as `/tlauncher`, do not count.
 - **Log text**: none.
 - **Affected**: Bukkit-based servers, where SkinsRestorer downloads updates
   automatically. Seen with placeholders after 15.4.4 and with the Akropolis
-  lobby plugin after 15.6.0. Both were fixed in later SkinsRestorer builds.
+  lobby plugin after 15.6.0. The first fixed builds are unconfirmed.
 - **Cause**: The auto-updater installed a newer release with a regression.
-- **Fix**: Report the regression and update to the fixed build. To stop
-  automatic updates, create an empty `plugins/SkinsRestorer/noautoupdate.txt`
-  (the old name `noupdate.txt` also works) and restart. See
-  `content/docs/configuration/auto-update.mdx`.
+- **Use when**: An automatic download preceded a regression. See [manual updates](https://skinsrestorer.net/docs/configuration/auto-update).
+- **Fix**: Record the last working and first failing builds. To pause automatic
+  downloads, create an empty `plugins/SkinsRestorer/noautoupdate.txt` and
+  restart. Check the release notes and retest on a separate server before
+  resuming automatic downloads.
 - **Source** (seen in 2 threads):
   https://discord.com/channels/186794372468178944/1315938800018395156,
   https://discord.com/channels/186794372468178944/1390231684850651146;
@@ -237,10 +247,12 @@ such as `/tlauncher`, do not count.
 - **Cause**: On a proxy-mode backend the API needs `server.proxyMode.api:
   true` and a MySQL or PostgreSQL database shared with the proxy. A shaded
   API copy is never initialized.
-- **Fix**: Use the shared database, or set `server.proxyMode.api: false` if
-  no plugin needs the API. Use the API as a `provided`/`compileOnly`
-  dependency and add `softdepend: [SkinsRestorer]`. See
-  `content/docs/development/api.mdx`.
+- **Use when**: A backend integration needs the API in proxy mode. See [backend API setup](https://skinsrestorer.net/docs/development/proxy-api).
+- **Fix**: Enable the backend API and shared database only where needed.
+  Use `provided` or `compileOnly`. On Bukkit, declare `depend: [SkinsRestorer]`
+  if the integration is required. Use `softdepend` for an optional integration
+  and check that SkinsRestorer is enabled before loading it. Version 15.6.4
+  changed the error message. It did not configure the database.
 - **Source** (seen in 2 threads; one second user in thread 1279357025884835883
   was not fixed):
   https://discord.com/channels/186794372468178944/1279357025884835883,
@@ -257,8 +269,8 @@ such as `/tlauncher`, do not count.
 - **Affected**: Users of HD skin client mods.
 - **Cause**: SkinsRestorer applies textures that Mojang signs. A standard Java
   client shows only 64x64 (or legacy 64x32) skins.
-- **Fix**: Not possible in SkinsRestorer. Use a 64x64 skin. See
-  `content/docs/features/skin-design.mdx`.
+- **Use when**: A standard Java client receives a high-resolution texture. See [skin sizes](https://skinsrestorer.net/docs/features/skin-design).
+- **Fix**: Use a 64×64 skin and test it with an unmodified Java client.
 - **Source** (seen in 2 threads):
   https://discord.com/channels/186794372468178944/1408008027180630098,
   https://discord.com/channels/186794372468178944/1393725320921874463.
@@ -270,16 +282,15 @@ such as `/tlauncher`, do not count.
 - **Affected**: Any platform, with debug logging or during `/sr status`.
 - **Cause**: The service check tests each lookup API separately. One failing
   backup API does not stop skin lookups.
-- **Fix**: Nothing to do if skins work. Staff called it harmless in both
-  threads. The console line is debug-only, but `/sr status` always shows the
-  failed API in red with "Some features will not work", which is what worries
-  users.
+- **Use when**: A backup service fails but actual lookups work. See [service checks](https://skinsrestorer.net/docs/troubleshooting/common-issues#does-a-green-status-mean-all-services-work).
+- **Fix**: Check a skin change. If it succeeds, one failed backup check
+  needs no server change. If actual lookups fail too, collect the affected
+  checks, UTC time and server version before assuming another outage.
 - **Source** (seen in 2 threads):
   https://discord.com/channels/186794372468178944/1274760273772675122,
   https://discord.com/channels/186794372468178944/1457001541553881211;
   `shared/src/main/java/net/skinsrestorer/shared/connections/ServiceCheckerService.java:80`
-  (logged at debug level), `content/docs/troubleshooting/common-issues.mdx`
-  ("Does a green status mean all services work?").
+  (logged at debug level).
 - **Steward check**: no.
 
 ### Data does not move when switching from file storage to MySQL
@@ -288,9 +299,12 @@ such as `/tlauncher`, do not count.
 - **Affected**: Servers that change `database` from file storage to MySQL or
   PostgreSQL.
 - **Cause**: SkinsRestorer has no migration between storage types.
-- **Fix**: None yet. Custom skins can be recreated: read the texture URL
-  from the old file with https://skinsrestorer.net/generator and run
-  `/sr createcustom <name> "<url>"`.
+- **Use when**: The server switched storage types. See [before switching](https://skinsrestorer.net/docs/configuration/database#before-you-switch).
+- **Fix**: Back up both stores and keep the original files. To recover a
+  single custom skin, use the original image with `/sr createcustom`.
+  This does not migrate selections or account history. Follow
+  [issue #848](https://github.com/SkinsRestorer/SkinsRestorer/issues/848)
+  for storage migration. No first fixed release is known.
 - **Source** (seen in 1 thread, and 2 related questions):
   https://discord.com/channels/186794372468178944/1345382159355084830,
   https://discord.com/channels/186794372468178944/1377710027535679508;
@@ -300,10 +314,12 @@ such as `/tlauncher`, do not count.
 ### Custom capes cannot be set
 
 - **Log text**: none.
-- **Cause**: Capes are part of Mojang-signed textures. Only capes that a real
-  account owns can be used.
-- **Fix**: Not possible. See `content/docs/troubleshooting/common-issues.mdx`
-  ("Can I use a custom cape image?") and `content/docs/features/capes.mdx`.
+- **Cause**: Custom image files cannot become signed capes. An equipped
+  player cape and the capes available to Skin Studio are separate choices.
+- **Use when**: A user wants to upload a custom cape image. See [cape limits](https://skinsrestorer.net/docs/features/capes).
+- **Fix**: Use an equipped cape or a cape offered by the selected upload
+  method. If access changes, refresh the list or generate the skin without
+  a cape. An arbitrary cape image remains unsupported.
 - **Source** (seen in 1 thread):
   https://discord.com/channels/186794372468178944/1380497831957106698.
 - **Steward check**: no.
@@ -315,6 +331,7 @@ such as `/tlauncher`, do not count.
   `commands.perSkinPermissionsConsent` is set to `"I will follow the rules"`,
   so each skin needs its own permission. Without the consent value, the check
   stays off.
+- **Use when**: Per-skin permissions and consent are both enabled. See [permission rules](https://skinsrestorer.net/docs/configuration/restrict-skins#require-permission-for-each-skin).
 - **Fix**: Set `commands.perSkinPermissions: false` (the default), or grant
   the per-skin permissions.
 - **Source** (seen in 1 thread):
@@ -328,9 +345,10 @@ such as `/tlauncher`, do not count.
 - **Cause**: These messages come from the Incendo Cloud command framework.
   It translates them by client locale into the languages it ships, but they
   cannot be changed or added through the SkinsRestorer locale files.
+- **Use when**: An operator wants custom help or syntax text. See [command settings](https://skinsrestorer.net/docs/reference/commands).
 - **Fix**: Turn on `commands.customHelp.enabled` and write the help text in
   `commands.customHelp.message`. Translation of the framework messages is
-  tracked in issue #1880 (open).
+  tracked in [issue #1880](https://github.com/SkinsRestorer/SkinsRestorer/issues/1880).
 - **Source** (seen in 1 thread, and 1 without a fix):
   https://discord.com/channels/186794372468178944/1436896196148068418;
   `shared/src/main/java/net/skinsrestorer/shared/config/CommandConfig.java:106`.
@@ -341,9 +359,8 @@ such as `/tlauncher`, do not count.
 - **Log text**: none.
 - **Affected**: Forge or NeoForge servers with a Bukkit layer.
 - **Cause**: Hybrid servers change profile APIs and refresh behavior.
-- **Fix**: Reproduce on Paper or on the matching Fabric or NeoForge mod build.
-  See `content/docs/troubleshooting/incompatibility-list.mdx` ("Forks and
-  hybrid servers").
+- **Use when**: Only a hybrid server shows the problem. See [hybrid servers](https://skinsrestorer.net/docs/troubleshooting/incompatibility-list#forks-and-hybrid-servers).
+- **Fix**: Reproduce on Paper or a matching Fabric or NeoForge mod build.
 - **Source** (seen in 1 thread):
   https://discord.com/channels/186794372468178944/1380257723106721883.
 - **Steward check**: partly. The dump analyzer flags only hybrid proxies, not
@@ -354,10 +371,10 @@ such as `/tlauncher`, do not count.
 - **Log text**: none. The loader rejects the mod.
 - **Cause**: Each mod release targets one Minecraft version. The newest
   release does not support older modpack versions.
-- **Fix**: Download the SkinsRestorer mod version built for the server's
-  Minecraft version. See `content/docs/installation/fabric.mdx`. As of
-  2026-12-14, `fabric.mdx` and `requirements.mdx` still describe 15.12.6 and
-  Minecraft 26.3, but 15.12.7 targets 26.4 only.
+- **Use when**: The loader rejects a mod after a version change. See [mod versions](https://skinsrestorer.net/docs/installation/requirements#fabric-and-neoforge-15126).
+- **Fix**: For Minecraft 26.3, use SkinsRestorer 15.12.6. For 26.4, use
+  15.12.7. Choose the JAR named for Fabric or NeoForge and check the loader
+  version. The plugin JAR belongs in `plugins` on plugin servers.
 - **Source** (seen in 1 thread):
   https://discord.com/channels/186794372468178944/1458150609155788820.
 - **Steward check**: no.
